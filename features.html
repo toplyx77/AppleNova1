@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AppleNova</title>
+    <style>
+      /* Navbar sizing to keep consistent across pages */
+      .site-navbar { height:56px; padding-top:0 !important; padding-bottom:0 !important; }
+      .site-navbar .container { height:100%; display:flex; align-items:center; }
+      .site-navbar .nav-link { padding-top:.5rem; padding-bottom:.5rem; }
+      @media (max-width:575px){ .site-navbar { height:auto; padding-top:.5rem; padding-bottom:.5rem } .site-navbar .container{align-items:flex-start} }
+
+      /* Scoped styles for features page */
+      #features-page { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial; color:#0f172a; padding-bottom:3rem }
+      .catalog-hero { padding:2.5rem 1rem; background: linear-gradient(180deg,#ffffff,#f8fbff); }
+      .controls { display:flex; gap:.75rem; flex-wrap:wrap; align-items:center }
+      .search-input { flex:1; min-width:180px }
+
+      .products-grid { padding:1rem; display:grid; gap:1rem; grid-template-columns: repeat(auto-fill,minmax(220px,1fr)); }
+      .card.product { border-radius:12px; overflow:hidden; box-shadow:0 12px 30px rgba(15,23,42,0.06); transform:translateY(18px); opacity:0; transition:all .6s cubic-bezier(.2,.9,.3,1); }
+      .card.product.show { transform:none; opacity:1 }
+      .product-img { height:160px; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:1.05rem }
+      .product-body { padding:1rem }
+      .price { font-weight:700; color:#0f172a }
+      .muted { color:#6b7280 }
+      .badges { display:flex; gap:.5rem; align-items:center }
+
+      .card.product:hover { transform: translateY(-6px); box-shadow:0 18px 40px rgba(15,23,42,0.09) }
+
+      /* quick view overlay */
+      .overlay { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(2,6,23,0.5); z-index:1050; opacity:0; pointer-events:none; transition:opacity .18s ease }
+      .overlay.show { opacity:1; pointer-events:auto }
+      .quickview { width:100%; max-width:920px; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 30px 70px rgba(2,6,23,0.4); display:grid; grid-template-columns: 1fr 360px }
+      .quickview .col-left { padding:1.25rem }
+      .quickview .col-right { padding:1.25rem; border-left:1px solid #f1f5f9 }
+
+      @media (max-width:900px) { .quickview { grid-template-columns: 1fr; } .quickview .col-right { border-left:none; border-top:1px solid #f1f5f9 } }
+    </style>
+</head>
+<body>
+  <nav class="site-navbar bg-body-tertiary border-bottom"> 
+    <div class="container d-flex flex-wrap"> 
+      <ul class="nav me-auto"> 
+        <li class="nav-item"><a href="index.html" class="nav-link link-body-emphasis px-2">Головна</a></li>
+        <li class="nav-item"><a href="features.html" class="nav-link link-body-emphasis px-2">Товари</a></li>
+        <li class="nav-item"><a href="pricing.html" class="nav-link link-body-emphasis px-2">Ціни</a></li>
+        <li class="nav-item"><a href="faqs.html" class="nav-link link-body-emphasis px-2">Питання</a></li>
+        <li class="nav-item"><a href="about.html" class="nav-link link-body-emphasis px-2">Про нас</a></li>
+      </ul>
+      <ul class="nav"> 
+        <li class="nav-item"><a href="login.html" class="nav-link link-body-emphasis px-2 active" aria-current="page">Увійти</a></li>
+        <li class="nav-item"><a href="sign-up.html" class="nav-link link-body-emphasis px-2">Реєстрація</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="features-page">
+    <section class="catalog-hero">
+      <div class="container">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+          <div>
+            <h1 style="font-weight:700; margin-bottom:.2rem">Товари Apple</h1>
+            <div class="muted">Оригінальні iPhone, MacBook, iPad, Apple Watch та аксесуари з гарантією.</div>
+          </div>
+          <div class="controls">
+            <input class="form-control search-input" id="search" placeholder="Пошук продуктів, наприклад 'iPhone'" />
+            <div class="btn-group" role="group" aria-label="Категорії">
+              <button class="btn btn-outline-secondary" data-cat="all">Всі</button>
+              <button class="btn btn-outline-secondary" data-cat="phones">Телефони</button>
+              <button class="btn btn-outline-secondary" data-cat="laptops">Ноутбуки</button>
+              <button class="btn btn-outline-secondary" data-cat="tablets">Планшети</button>
+              <button class="btn btn-outline-secondary" data-cat="audio">Аксесуари</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container mt-4">
+      <div id="products" class="products-grid">
+        <!-- products rendered by JS -->
+      </div>
+    </section>
+
+    <!-- quick view overlay -->
+    <div id="overlay" class="overlay" role="dialog" aria-hidden="true">
+      <div class="quickview" role="document">
+        <div class="col-left">
+          <div id="q-image" class="product-img" style="height:260px; border-radius:8px; margin-bottom:1rem">IMG</div>
+          <h3 id="q-title"></h3>
+          <p id="q-desc" class="muted"></p>
+        </div>
+        <div class="col-right">
+          <div class="mb-3"><div class="price" id="q-price"></div><div class="muted">В наявності: <span id="q-stock">так</span></div></div>
+          <div class="d-grid mb-2"><button id="q-add" class="btn btn-primary">Додати в кошик</button></div>
+          <div class="text-muted small">Гарантія 12 місяців. Повернення протягом 14 днів.</div>
+          <div class="mt-3 d-flex justify-content-end"><button id="q-close" class="btn btn-link">Закрити</button></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Sample products for demo
+    const PRODUCTS = [
+      { id:1, title:'iPhone 15', category:'phones', price:1299, desc:'Оригінальний iPhone 15 з OLED дисплеєм та потужним чипом.', color:['#0ea5e9','#06b6d4'] , stock:true},
+      { id:2, title:'MacBook Air M2', category:'laptops', price:1199, desc:'Тонкий та легкий MacBook Air на M2 — ідеальний для роботи та творчості.', color:['#6b21a8','#8b5cf6'], stock:true},
+      { id:3, title:'iPad Pro', category:'tablets', price:999, desc:'Потужний iPad Pro з підтримкою Apple Pencil та Magic Keyboard.', color:['#f97316','#fb923c'], stock:false},
+      { id:4, title:'AirPods Pro', category:'audio', price:249, desc:'Шумоподавні навушники з простим доступом до Siri.', color:['#06b6d4','#3b82f6'], stock:true},
+      { id:5, title:'Apple Watch Series 9', category:'audio', price:399, desc:'Розумні годинники з детальними метриками здоров’я.', color:['#ef4444','#f97316'], stock:true},
+      { id:6, title:'MacBook Pro 14"', category:'laptops', price:1999, desc:'Професійний ноутбук для складних задач і роботи з графікою.', color:['#0ea5e9','#6b21a8'], stock:true}
+    ];
+
+    function formatPrice(v){ return '$' + v.toLocaleString(); }
+
+    // render products
+    const productsEl = document.getElementById('products');
+    function renderList(list){
+      productsEl.innerHTML = '';
+      list.forEach(p=>{
+        const card = document.createElement('div'); card.className='card product';
+        card.innerHTML = `
+          <div class="product-img" style="background:linear-gradient(135deg, ${p.color[0]}, ${p.color[1]})">${p.title}</div>
+          <div class="product-body">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <div style="min-width:0"><div style="font-weight:700">${p.title}</div><div class="muted small">${p.category}</div></div>
+              <div class="text-end"><div class="price">${formatPrice(p.price)}</div><div class="muted small">${p.stock? 'В наявності':'Немає'}</div></div>
+            </div>
+            <div class="d-flex gap-2">
+              <button class="btn btn-outline-secondary btn-sm" data-action="view" data-id="${p.id}">Швидкий перегляд</button>
+              <button class="btn btn-primary btn-sm" data-action="add" data-id="${p.id}">Додати в кошик</button>
+            </div>
+          </div>`;
+        productsEl.appendChild(card);
+      });
+
+      // animate via IntersectionObserver
+      const obs = new IntersectionObserver((entries)=>{
+        entries.forEach((e,i)=>{ if (e.isIntersecting) { e.target.classList.add('show'); obs.unobserve(e.target); } });
+      }, { threshold:.12 });
+      document.querySelectorAll('.card.product').forEach(el=> obs.observe(el));
+    }
+
+    // init
+    renderList(PRODUCTS);
+
+    // search and filter
+    const search = document.getElementById('search');
+    document.querySelectorAll('[data-cat]').forEach(btn=> btn.addEventListener('click', ()=>{
+      const cat = btn.getAttribute('data-cat');
+      document.querySelectorAll('[data-cat]').forEach(b=> b.classList.remove('active'));
+      btn.classList.add('active');
+      filterAndRender();
+    }));
+
+    search.addEventListener('input', ()=> filterAndRender());
+
+    function filterAndRender(){
+      const q = search.value.trim().toLowerCase();
+      const activeBtn = document.querySelector('[data-cat].active');
+      const cat = activeBtn ? activeBtn.getAttribute('data-cat') : 'all';
+      const filtered = PRODUCTS.filter(p=>{
+        const matchesCat = cat==='all' ? true : p.category===cat;
+        const matchesQ = !q || p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+        return matchesCat && matchesQ;
+      });
+      renderList(filtered);
+    }
+
+    // quick view overlay handlers
+    const overlay = document.getElementById('overlay');
+    const qTitle = document.getElementById('q-title');
+    const qDesc = document.getElementById('q-desc');
+    const qPrice = document.getElementById('q-price');
+    const qImage = document.getElementById('q-image');
+    const qStock = document.getElementById('q-stock');
+    const qAdd = document.getElementById('q-add');
+
+    document.body.addEventListener('click', (e)=>{
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      const id = Number(btn.getAttribute('data-id'));
+      const item = PRODUCTS.find(x=> x.id===id);
+      if (!item) return;
+      if (btn.getAttribute('data-action')==='view') showQuick(item);
+      if (btn.getAttribute('data-action')==='add') { animateAdd(btn); }
+    });
+
+    function showQuick(item){
+      qTitle.textContent = item.title;
+      qDesc.textContent = item.desc;
+      qPrice.textContent = formatPrice(item.price);
+      qImage.style.background = `linear-gradient(135deg, ${item.color[0]}, ${item.color[1]})`;
+      qImage.textContent = item.title;
+      qStock.textContent = item.stock? 'так' : 'ні';
+      overlay.classList.add('show'); overlay.setAttribute('aria-hidden','false');
+      qAdd.onclick = ()=> { overlay.classList.remove('show'); alert(item.title + ' додано в кошик (демо)'); };
+    }
+
+    document.getElementById('q-close').addEventListener('click', ()=>{ overlay.classList.remove('show'); overlay.setAttribute('aria-hidden','true'); });
+    overlay.addEventListener('click', (e)=>{ if (e.target===overlay) { overlay.classList.remove('show'); overlay.setAttribute('aria-hidden','true'); } });
+
+    function animateAdd(btn){
+      btn.disabled = true; const orig = btn.innerText; btn.innerText = 'Додано'; setTimeout(()=>{ btn.disabled=false; btn.innerText=orig; },800);
+    }
+  </script>
+</body>
+</html>

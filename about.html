@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AppleNova</title>
+    <style>
+  /* Navbar sizing to keep consistent across pages */
+  .site-navbar { height:56px; padding-top:0 !important; padding-bottom:0 !important; }
+  .site-navbar .container { height:100%; display:flex; align-items:center; }
+  .site-navbar .nav-link { padding-top:.5rem; padding-bottom:.5rem; }
+  @media (max-width:575px){ .site-navbar { height:auto; padding-top:.5rem; padding-bottom:.5rem } .site-navbar .container{align-items:flex-start} }
+
+  /* Scoped styles for about page */
+      #about-page { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; color:#0f172a; }
+      .hero {
+        padding: 4rem 1rem;
+        background: linear-gradient(135deg,#eef2ff 0%, #ffffff 40%);
+      }
+      .hero-card {
+        background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.95));
+        border-radius: 12px; padding:2rem;
+        box-shadow: 0 12px 30px rgba(20,20,50,0.06);
+        transform: translateY(12px); opacity:0; transition: all .7s cubic-bezier(.2,.9,.3,1);
+      }
+      .fade-in { transform:none; opacity:1 }
+
+      .features { padding: 2.5rem 1rem }
+      .feature { border-radius:10px; padding:1rem; background:linear-gradient(180deg,#fff,#fbfdff); box-shadow:0 8px 20px rgba(20,20,50,0.04); transition: transform .28s ease; }
+      .feature:hover { transform: translateY(-6px) }
+
+      .team { padding:2.5rem 1rem }
+      .member { text-align:center; padding:1rem; border-radius:10px; background:linear-gradient(180deg,#fff,#fcfcff); box-shadow:0 8px 20px rgba(20,20,50,0.04); transform: translateY(18px); opacity:0; transition: all .6s cubic-bezier(.2,.9,.3,1); }
+      .member.show { transform:none; opacity:1 }
+      .avatar { width:84px; height:84px; border-radius:999px; display:inline-block; background:linear-gradient(90deg,#6b21a8,#0ea5e9); color:#fff; line-height:84px; font-weight:700 }
+
+  /* Testimonials */
+  .testimonials { padding:2rem 1rem; background: linear-gradient(180deg,#fbfdff,#ffffff); }
+  .testimonial { padding:1rem; border-radius:12px; background:#fff; box-shadow:0 12px 30px rgba(2,6,23,0.04); transform:translateY(18px); opacity:0; transition: all .6s cubic-bezier(.2,.9,.3,1); }
+  .testimonial.show { transform:none; opacity:1 }
+  .testimonial .quote { font-size:1rem; color:#0f172a; margin-bottom:.75rem }
+  .testimonial .who { font-weight:700; font-size:.95rem }
+  .testimonial .when { color:#6b7280; font-size:.85rem }
+
+  footer.site-footer { padding:1.5rem 1rem; background:#0f172a; color:#fff; text-align:center }
+
+      .muted { color:#6b7280 }
+
+      @media (min-width:768px){ .hero-grid { display:grid; grid-template-columns: 1fr 420px; gap:2rem; align-items:center } }
+    </style>
+</head>
+<body>
+ <nav class="site-navbar bg-body-tertiary border-bottom"> 
+    <div class="container d-flex flex-wrap"> 
+      <ul class="nav me-auto"> 
+        <li class="nav-item"><a href="index.html" class="nav-link link-body-emphasis px-2">Головна</a></li>
+        <li class="nav-item"><a href="features.html" class="nav-link link-body-emphasis px-2">Товари</a></li>
+        <li class="nav-item"><a href="pricing.html" class="nav-link link-body-emphasis px-2">Ціни</a></li>
+        <li class="nav-item"><a href="faqs.html" class="nav-link link-body-emphasis px-2">Питання</a></li>
+        <li class="nav-item"><a href="about.html" class="nav-link link-body-emphasis px-2">Про нас</a></li>
+      </ul>
+      <ul class="nav"> 
+        <li class="nav-item"><a href="login.html" class="nav-link link-body-emphasis px-2 active" aria-current="page">Увійти</a></li>
+        <li class="nav-item"><a href="sign-up.html" class="nav-link link-body-emphasis px-2">Реєстрація</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="about-page">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1 class="display-5" style="font-weight:700">AppleNova — Офіційний магазин техніки Apple</h1>
+          <p class="lead muted">Пропонуємо оригінальні MacBook, iPhone, iPad та аксесуари з офіційною гарантією. Наш фокус — справжність, сервіс і швидка доставка.</p>
+
+          <div class="row g-3 features">
+            <div class="col-md-6">
+              <div class="feature p-3 d-flex gap-3 align-items-start">
+                <div style="font-size:1.5rem; color:#0ea5e9">🚀</div>
+                <div>
+                  <h5 style="margin-bottom:.2rem">Офіційний сервіс</h5>
+                  <div class="muted">Гарантійне та післягарантійне обслуговування від сертифікованих техніків.</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="feature p-3 d-flex gap-3 align-items-start">
+                <div style="font-size:1.5rem; color:#6b21a8">🎨</div>
+                <div>
+                  <h5 style="margin-bottom:.2rem">Оригінальні товари</h5>
+                  <div class="muted">Тільки перевірені продукти Apple — без підробок та сумнівних постачальників.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="hero-card" id="heroCard">
+            <h4>Наша місія</h4>
+            <p class="muted">Забезпечувати клієнтів оригінальною технікою Apple, прозорими гарантіями та професійним сервісом — щоб кожна покупка була простою та надійною.</p>
+            <ul class="muted" style="padding-left:1rem">
+              <li>Оригінальні продукти з офіційною гарантією</li>
+              <li>Швидка доставка та підтримка</li>
+              <li>Прозора політика повернень та обслуговування</li>
+            </ul>
+            <div class="mt-3">
+              <a class="btn btn-primary" href="features.html">Дізнатись більше</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="team">
+      <div class="container">
+        <div class="text-center mb-4">
+          <h3 style="font-weight:700">Команда AppleNova</h3>
+          <p class="muted">Сертифіковані фахівці з продажу та сервісу, які допомагають вибрати та підтримати вашу техніку Apple.</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="member text-center" data-animate>
+              <img src="https://via.placeholder.com/84x84.png?text=AN" alt="Олександр avatar" class="avatar mx-auto mb-3" />
+              <h5 style="margin-bottom:.25rem">Олександр</h5>
+              <div class="muted">Засновник та керівник продажів</div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="member text-center" data-animate>
+              <img src="https://via.placeholder.com/84x84.png?text=MK" alt="Марія avatar" class="avatar mx-auto mb-3" />
+              <h5 style="margin-bottom:.25rem">Марія</h5>
+              <div class="muted">Керівник відділу клієнтського сервісу</div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="member text-center" data-animate>
+              <img src="https://via.placeholder.com/84x84.png?text=IT" alt="Ігор avatar" class="avatar mx-auto mb-3" />
+              <h5 style="margin-bottom:.25rem">Ігор</h5>
+              <div class="muted">Технічний директор, сертифікований інженер з ремонту</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonials">
+      <div class="container">
+        <div class="text-center mb-4">
+          <h3 style="font-weight:700">Відгуки клієнтів</h3>
+          <p class="muted">Кілька реальних історій від наших покупців.</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="testimonial p-3" data-test>
+              <div class="quote">«Купив MacBook — працює відмінно, офіційна гарантія та швидка доставка. Підтримка відповіла миттєво.»</div>
+              <div class="who">Анна П.</div>
+              <div class="when">Київ — 2025</div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="testimonial p-3" data-test>
+              <div class="quote">«AirPods Pro з AppleNova — оригінал, в упаковці, подарункова коробка була в ідеальному стані.»</div>
+              <div class="who">Сергій К.</div>
+              <div class="when">Львів — 2024</div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="testimonial p-3" data-test>
+              <div class="quote">«Був приємно вражений сервісом: обмінали пристрій швидко та без зайвих питань.»</div>
+              <div class="who">Оксана Г.</div>
+              <div class="when">Одеса — 2025</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div>© AppleNova — Офіційний магазин техніки Apple. Усі права захищені.</div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Reveal animations: hero card and team members
+    document.addEventListener('DOMContentLoaded', function(){
+      const hero = document.getElementById('heroCard');
+      if (hero) setTimeout(()=> hero.classList.add('fade-in'), 120);
+
+      const observer = new IntersectionObserver((entries, obs)=>{
+        entries.forEach(entry=>{
+          if (entry.isIntersecting) { entry.target.classList.add('show'); obs.unobserve(entry.target); }
+        });
+      }, { threshold: .12 });
+
+      document.querySelectorAll('[data-animate]').forEach((el, i)=>{ el.style.setProperty('--i', i); observer.observe(el); });
+
+      // testimonials reveal
+      const tests = Array.from(document.querySelectorAll('[data-test]'));
+      const tObs = new IntersectionObserver((entries, obs)=>{
+        entries.forEach(entry=>{
+          if (!entry.isIntersecting) return;
+          const idx = tests.indexOf(entry.target);
+          entry.target.classList.add('show');
+          entry.target.style.transitionDelay = (idx * 120) + 'ms';
+          obs.unobserve(entry.target);
+        });
+      }, { threshold: .12 });
+      tests.forEach(t=> tObs.observe(t));
+    });
+  </script>
+</body>
+</html>

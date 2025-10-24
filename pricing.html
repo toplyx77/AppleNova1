@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AppleNova</title>
+    <style>
+      /* Navbar sizing to keep consistent across pages */
+      .site-navbar { height:56px; padding-top:0 !important; padding-bottom:0 !important; }
+      .site-navbar .container { height:100%; display:flex; align-items:center; }
+      .site-navbar .nav-link { padding-top:.5rem; padding-bottom:.5rem; }
+      @media (max-width:575px){ .site-navbar { height:auto; padding-top:.5rem; padding-bottom:.5rem } .site-navbar .container{align-items:flex-start} }
+
+      /* Scoped styles for pricing page */
+      #pricing-page { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial; color:#0f172a; }
+      .hero { padding:3.5rem 1rem; background: linear-gradient(135deg,#f8fafc 0%, #eef2ff 60%); }
+      .hero .card { border-radius:12px; padding:1.5rem; box-shadow:0 18px 40px rgba(15,23,42,0.06); }
+
+      .reasons { padding:2rem 1rem }
+      .reason { display:flex; gap:1rem; align-items:flex-start; padding:1rem; border-radius:10px; background:linear-gradient(180deg,#fff,#fbfdff); box-shadow:0 10px 30px rgba(15,23,42,0.04); transform:translateY(18px); opacity:0; transition:transform .6s cubic-bezier(.2,.9,.3,1), opacity .5s ease; --i:0 }
+      .reason.show { transform:translateY(0); opacity:1; transition-delay: calc(var(--i) * 120ms) }
+      .reason .icon { width:56px; height:56px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.5rem; color:#fff }
+      .muted { color:#6b7280 }
+
+      .breakdown { padding:2rem 1rem }
+      .breakdown .bar { height:12px; border-radius:999px; background:#eef2ff; overflow:hidden }
+      .breakdown .seg { height:100%; float:left; width:0; transition: width 900ms cubic-bezier(.2,.9,.3,1) }
+
+      /* subtle icon pulse */
+      @keyframes pulse {
+        0% { transform: translateY(0) scale(1) }
+        50% { transform: translateY(-4px) scale(1.02) }
+        100% { transform: translateY(0) scale(1) }
+      }
+      .reason.show .icon { animation: pulse 900ms ease both }
+
+      @media (max-width:767px){ .reason { flex-direction:column; align-items:flex-start } }
+    </style>
+</head>
+<body>
+ <nav class="site-navbar bg-body-tertiary border-bottom"> 
+    <div class="container d-flex flex-wrap"> 
+      <ul class="nav me-auto"> 
+        <li class="nav-item"><a href="index.html" class="nav-link link-body-emphasis px-2">Головна</a></li>
+        <li class="nav-item"><a href="features.html" class="nav-link link-body-emphasis px-2">Товари</a></li>
+        <li class="nav-item"><a href="pricing.html" class="nav-link link-body-emphasis px-2">Ціни</a></li>
+        <li class="nav-item"><a href="faqs.html" class="nav-link link-body-emphasis px-2">Питання</a></li>
+        <li class="nav-item"><a href="about.html" class="nav-link link-body-emphasis px-2">Про нас</a></li>
+      </ul>
+      <ul class="nav"> 
+        <li class="nav-item"><a href="login.html" class="nav-link link-body-emphasis px-2 active" aria-current="page">Увійти</a></li>
+        <li class="nav-item"><a href="sign-up.html" class="nav-link link-body-emphasis px-2">Реєстрація</a></li>
+      </ul>
+    </div>
+  </nav>
+</body>
+  <main id="pricing-page">
+    <section class="hero">
+      <div class="container">
+        <div class="row g-4 align-items-center">
+          <div class="col-md-8">
+            <h1 style="font-weight:800; margin-bottom:.2rem">Чому техніка Apple має таку ціну?</h1>
+            <p class="lead muted">Ціни Apple відображають не лише вартість компонентів — це сукупність інвестицій у інженерію, дизайн, якість виробництва, програмне забезпечення, екосистему та довгострокову підтримку.</p>
+          </div>
+          <div class="col-md-4">
+            <div class="card">
+              <div style="font-weight:700">Гарантії та сервіс</div>
+              <div class="muted" style="font-size:.95rem">Кожний пристрій Apple супроводжується офіційною гарантією та мережею сертифікованого обслуговування.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="reasons">
+      <div class="container">
+        <div class="row gy-3">
+          <div class="col-md-6">
+            <div class="reason" data-animate>
+              <div class="icon" style="background:linear-gradient(90deg,#0ea5e9,#06b6d4)">⚙️</div>
+              <div>
+                <h5 style="margin-bottom:.25rem">Компоненти та матеріали</h5>
+                <div class="muted">Apple використовує дорогі матеріали, високоякісні дисплеї, чипи власного дизайну та інші компоненти преміум-класу. Це підвищує вартість виробництва, але забезпечує продуктивність і довговічність.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="reason" data-animate>
+              <div class="icon" style="background:linear-gradient(90deg,#6b21a8,#8b5cf6)">🧠</div>
+              <div>
+                <h5 style="margin-bottom:.25rem">Дослідження та розробка</h5>
+                <div class="muted">Розробка власних процесорів (M-серія), інженерні рішення та програмне забезпечення вимагають мільярдних інвестицій. R&amp;D — значна частина ціни кінцевого продукту.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="reason" data-animate>
+              <div class="icon" style="background:linear-gradient(90deg,#ef4444,#fb923c)">🔧</div>
+              <div>
+                <h5 style="margin-bottom:.25rem">Контроль якості та виробництво</h5>
+                <div class="muted">Суворий контроль якості, тести на надійність та відповідність стандартам — усе це додає витрат на кожний виріб, але зменшує ймовірність дефектів і повернень.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="reason" data-animate>
+              <div class="icon" style="background:linear-gradient(90deg,#10b981,#06b6d4)">🔒</div>
+              <div>
+                <h5 style="margin-bottom:.25rem">Безпека та програмна підтримка</h5>
+                <div class="muted">Постійні оновлення системи, захист даних та інтеграція в екосистему Apple — все це вимагає підтримки розробників та інфраструктури, що враховано в ціні.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="reason" data-animate>
+              <div class="icon" style="background:linear-gradient(90deg,#f59e0b,#f97316)">🚚</div>
+              <div>
+                <h5 style="margin-bottom:.25rem">Логістика та гарантійні послуги</h5>
+                <div class="muted">Доставка, зберігання, сертифіковані центри ремонту та швидке обслуговування — це інфраструктура, яку підтримують продавці та виробник.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="reason" data-animate>
+              <div class="icon" style="background:linear-gradient(90deg,#6366f1,#a78bfa)">♻️</div>
+              <div>
+                <h5 style="margin-bottom:.25rem">Екосистема та перепродаж</h5>
+                <div class="muted">Сумісність з іншими пристроями, довгострокова підтримка та висока перепродажна вартість — важлива частина цінності, яка виправдовує більшу початкову інвестицію.</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="breakdown">
+      <div class="container">
+        <h4 style="font-weight:700">Приблизний розподіл вартості на прикладі смартфона</h4>
+        <p class="muted">Нижче — умовний приклад: реальна частка витрат залежить від моделі, конфігурації та ринку.</p>
+
+        <div class="mb-3">
+          <div class="d-flex justify-content-between"><div class="muted">Компоненти</div><div>$450 (прибл.)</div></div>
+          <div class="bar mt-2"><div class="seg" data-percent="45%" style="background:linear-gradient(90deg,#0ea5e9,#06b6d4)"></div></div>
+        </div>
+
+        <div class="mb-3">
+          <div class="d-flex justify-content-between"><div class="muted">R&amp;D та програмне забезпечення</div><div>$250 (прибл.)</div></div>
+          <div class="bar mt-2"><div class="seg" data-percent="25%" style="background:linear-gradient(90deg,#6b21a8,#8b5cf6)"></div></div>
+        </div>
+
+        <div class="mb-3">
+          <div class="d-flex justify-content-between"><div class="muted">Виробництво, тестування, логістика</div><div>$150 (прибл.)</div></div>
+          <div class="bar mt-2"><div class="seg" data-percent="15%" style="background:linear-gradient(90deg,#f59e0b,#fb923c)"></div></div>
+        </div>
+
+        <div class="mb-3">
+          <div class="d-flex justify-content-between"><div class="muted">Маркетинг, роздріб та податки</div><div>$100 (прибл.)</div></div>
+          <div class="bar mt-2"><div class="seg" data-percent="10%" style="background:linear-gradient(90deg,#10b981,#06b6d4)"></div></div>
+        </div>
+
+        <div class="mb-3">
+          <div class="d-flex justify-content-between"><div class="muted">Гарантія та сервіс</div><div>$50 (прибл.)</div></div>
+          <div class="bar mt-2"><div class="seg" data-percent="5%" style="background:linear-gradient(90deg,#6366f1,#a78bfa)"></div></div>
+        </div>
+
+        <p class="muted small">Сумарна собівартість — приблизно $1000. Роздрібна ціна включає маржу, місцеві податки та інші операційні витрати.</p>
+      </div>
+    </section>
+
+    <section class="container mb-5">
+      <div class="text-center mt-4">
+        <h5 style="font-weight:700">Питання щодо ціни?</h5>
+        <p class="muted">Зв'яжіться з нами для детальних комерційних пропозицій, обмінів або персональних знижок для бізнес-клієнтів.</p>
+        <a class="btn btn-primary" href="contact.html">Зв'язатися з нами</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Enhanced reveal: staggered reasons and animated breakdown bars
+    document.addEventListener('DOMContentLoaded', ()=>{
+      const reasons = Array.from(document.querySelectorAll('[data-animate]'));
+      const obs = new IntersectionObserver((entries, observer)=>{
+        entries.forEach(entry=>{
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          const idx = reasons.indexOf(el);
+          if (idx !== -1) el.style.setProperty('--i', idx);
+          el.classList.add('show');
+          observer.unobserve(el);
+        });
+      }, { threshold: .12 });
+      reasons.forEach(r=> obs.observe(r));
+
+      // Breakdown animation: grow segments to their data-percent
+      const breakdown = document.querySelector('.breakdown');
+      if (breakdown){
+        const segs = Array.from(breakdown.querySelectorAll('.seg'));
+        const obs2 = new IntersectionObserver((entries, observer2)=>{
+          entries.forEach(entry=>{
+            if (!entry.isIntersecting) return;
+            segs.forEach((s, i)=>{
+              const pct = s.getAttribute('data-percent') || '0%';
+              setTimeout(()=> { s.style.width = pct; }, i * 180);
+            });
+            observer2.unobserve(entry.target);
+          });
+        }, { threshold: .18 });
+        obs2.observe(breakdown);
+      }
+    });
+  </script>
+</html>
